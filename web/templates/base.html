@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Health Analyzer | AI Medical Report Analysis{% endblock %}</title>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="/" class="brand-link">
+            <div class="brand-icon-wrapper">
+                +
+            </div>
+            <div>
+                <div class="brand-title">Health Analyzer</div>
+                <div class="brand-tag">AI Medical Intelligence & Multi-lingual Synthesis</div>
+            </div>
+        </a>
+
+        <div class="nav-actions">
+            <div class="status-badge">
+                <span class="status-pulse"></span>
+                System Operational
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p><strong>Health Analyzer</strong> &bull; Medical Report Analysis & Literature Synthesis</p>
+        <p style="font-size: 12px; color: var(--slate-400);">
+            This system provides AI-assisted analysis for informational purposes only and does not replace professional medical advice.
+        </p>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

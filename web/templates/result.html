@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Health Analyzer | Analysis Result - {{ filename }}{% endblock %}
+
+{% block content %}
+<div class="result-container">
+
+    <!-- Top Result Banner -->
+    <section class="result-top-banner">
+        <div class="badge-complete">
+            ✓ ANALYSIS COMPLETE
+        </div>
+        <h1 class="result-main-title">
+            Medical Report <span>Analysis Dashboard</span>
+        </h1>
+        <p class="result-main-subtitle">
+            AI-extracted clinical findings, mental health scores, literature evidence, and multi-lingual translation.
+        </p>
+    </section>
+
+    <!-- Report Metadata Card -->
+    <div class="report-meta-card">
+        <div>
+            <div class="meta-item-label">Uploaded File</div>
+            <div class="meta-item-value">📄 {{ filename }}</div>
+        </div>
+        <div>
+            <div class="meta-item-label">Report ID</div>
+            <div class="meta-item-value">🆔 {{ report_id }}</div>
+        </div>
+        <div>
+            <div class="meta-item-label">Pipeline Status</div>
+            <div class="meta-item-value" style="color: var(--emerald-600);">● Successfully Processed</div>
+        </div>
+    </div>
+
+    <!-- Controls Bar (Language & Export & Raw JSON) -->
+    <div class="controls-bar">
+        <div class="control-group">
+            <button type="button" id="translateHindiBtn" class="btn-ctrl primary-ctrl" onclick="translateToHindi()">
+                🇮🇳 Translate to Hindi (हिंदी)
+            </button>
+
+            <button type="button" id="englishBtn" class="btn-ctrl" onclick="showEnglish()" style="display:none;">
+                🇬🇧 Show Original (English)
+            </button>
+
+            <button type="button" class="btn-ctrl" onclick="openJsonModal()" title="Paste custom raw JSON payload">
+                📥 Paste / Load Raw JSON
+            </button>
+        </div>
+
+        <div class="control-group">
+            <button type="button" id="downloadPdfBtn" class="btn-ctrl" onclick="downloadPDF()">
+                📄 Download PDF
+            </button>
+
+            <button type="button" id="downloadDocxBtn" class="btn-ctrl" onclick="downloadDOCX()">
+                📝 Download DOCX
+            </button>
+
+            <button type="button" class="btn-ctrl" onclick="printReport()" title="Print or Save as PDF via Browser">
+                🖨️ Print / Save PDF
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Report Analysis Display -->
+    <div class="report-display-card">
+
+        <h2 class="section-header-title">
+            📋 Comprehensive Findings & Synthesis
+        </h2>
+
+        <!-- Dynamic Content Rendered by app.js -->
+        <div id="reportContent">
+            <div style="text-align:center; padding: 40px;">
+                <span class="btn-spinner"
+                    style="width:32px; height:32px; border-width:4px; border-top-color:var(--primary);"></span>
+                <p style="margin-top: 16px; color: var(--slate-500);">Rendering medical report analysis...</p>
+            </div>
+        </div>
+
+        <!-- Medical Evidence & PubMed Research Section -->
+        <div class="evidence-wrapper">
+            <div class="evidence-header">
+                <h2 style="font-size: 22px;">📚 PubMed Research Evidence & Synthesis</h2>
+                <span id="evidenceCount" class="evidence-badge">0 Studies</span>
+            </div>
+
+            <div id="evidenceContainer">
+                <!-- Filled dynamically by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Disclaimer Box -->
+        <div class="medical-disclaimer-box">
+            <strong>⚠️ Professional Medical Disclaimer:</strong>
+            This AI-generated analysis and PubMed literature synthesis are provided for educational and informational
+            purposes only. It does not constitute medical advice, diagnosis, or treatment planning. Always seek the
+            advice of a qualified physician or healthcare provider regarding any medical condition.
+        </div>
+
+    </div>
+
+    <!-- Footer Navigation Actions -->
+    <div class="action-footer-nav">
+        <a href="/" class="btn-secondary">
+            &larr; Upload & Analyze Another Report
+        </a>
+    </div>
+
+    <!-- Modal for Pasting Raw JSON -->
+    <div class="modal-overlay" id="jsonModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">
+                    📥 Load Custom Raw JSON Data
+                </div>
+                <button type="button" class="modal-close" onclick="closeJsonModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 12px; color: var(--slate-600); font-size: 14px;">
+                    Paste your raw JSON analysis output (English or Hindi Devanagari payload) below to render it
+                    instantly on the UI:
+                </p>
+                <textarea id="rawJsonInput" class="json-textarea"
+                    placeholder="Paste your raw JSON output here..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="closeJsonModal()">Cancel</button>
+                <button type="button" class="btn-ctrl primary-ctrl" onclick="submitRawJson()">Render JSON in UI
+                    &rarr;</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.originalReport = {{ result | tojson }};
+    window.reportFilename = {{ filename | tojson }};
+    window.reportId = {{ report_id | tojson }};
+</script>
+
+<script src="{{ url_for('static', filename='js/translation.js') }}"></script>
+<script src="{{ url_for('static', filename='js/export.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}

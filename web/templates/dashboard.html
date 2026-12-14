@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Health Analyzer | Upload & Analyze Medical Report{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-pill">
+        ⚡ Next-Gen Medical Intelligence
+    </div>
+    <h1 class="hero-title">
+        Understand Your <span>Medical Reports</span> with AI Insights
+    </h1>
+    <p class="hero-subtitle">
+        Upload your PDF medical report to extract key clinical observations, ADSS scores, PubMed research literature,
+        and instant Hindi translation.
+    </p>
+</section>
+
+<div class="upload-wrapper">
+
+    {% if error %}
+    <div class="alert-box error">
+        <div style="font-size: 20px;">⚠️</div>
+        <div>
+            <strong>Analysis Failed</strong>
+            <p>{{ error }}</p>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="upload-card">
+        <form action="{{ url_for('reports.analyze') }}" method="POST" enctype="multipart/form-data" id="uploadForm">
+            <div class="drop-zone" id="dropArea">
+                <div class="upload-icon-circle">
+                    📄
+                </div>
+                <div class="drop-zone-heading">
+                    Upload your Medical Report PDF
+                </div>
+                <div class="drop-zone-subtext">
+                    Drag and drop your document here, or click browse to choose a file
+                </div>
+                <button type="button" class="btn-browse" onclick="document.getElementById('medicalFile').click()">
+                    📁 Browse Computer
+                </button>
+
+                <input type="file" id="medicalFile" name="file" accept=".pdf,application/pdf" hidden>
+            </div>
+
+            <!-- File Selected Preview -->
+            <div id="selectedFile" class="selected-file-preview" style="display: none;">
+                <div class="file-info-group">
+                    <div class="pdf-icon-badge">PDF</div>
+                    <div>
+                        <div class="file-name-text" id="fileName">report.pdf</div>
+                        <div class="file-size-text" id="fileSize">0 MB</div>
+                    </div>
+                </div>
+                <button type="button" class="btn-remove-file" id="removeFileBtn" title="Remove file">&times;</button>
+            </div>
+
+            <button type="submit" class="btn-primary-action" id="analyzeButton" disabled>
+                🚀 Analyze Medical Report
+            </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--slate-200);">
+            <button type="button" class="btn-secondary" onclick="openJsonModal()"
+                style="font-size: 13px; padding: 8px 16px;">
+                📥 Or Paste Raw JSON Data Directly
+            </button>
+        </div>
+    </div>
+
+    <!-- Feature Grid -->
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-step-num">STEP 01</div>
+            <h3>Upload PDF or Paste JSON</h3>
+            <p>Upload any clinical report, diagnostic lab result, or paste raw analysis JSON output directly.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-step-num">STEP 02</div>
+            <h3>AI & PubMed Research</h3>
+            <p>AI extracts symptoms, ADSS severity scores, and cross-references findings with PubMed research.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-step-num">STEP 03</div>
+            <h3>Hindi & Downloads</h3>
+            <p>Translate the complete report into Hindi Devanagari script and export in PDF or DOCX format.</p>
+        </div>
+    </div>
+
+    <!-- Modal for Pasting Raw JSON on Dashboard -->
+    <div class="modal-overlay" id="jsonModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">
+                    📥 Load Custom Raw JSON Data
+                </div>
+                <button type="button" class="modal-close" onclick="closeJsonModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 12px; color: var(--slate-600); font-size: 14px;">
+                    Paste your raw JSON analysis output (English or Hindi Devanagari payload) below to render it
+                    instantly on the UI:
+                </p>
+                <textarea id="rawJsonInput" class="json-textarea"
+                    placeholder="Paste your raw JSON output here..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="closeJsonModal()">Cancel</button>
+                <button type="button" class="btn-ctrl primary-ctrl" onclick="submitRawJson()">Render JSON in UI
+                    &rarr;</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}

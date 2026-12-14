@@ -1,0 +1,260 @@
+{
+  "language": "Hindi",
+  "report": {
+    
+  "status": "success",
+  "filename": "doctor_medical_report_with_images_test.pdf",
+  "extraction_method": "native",
+  "analysis": {
+    "document_type": "medical report",
+    "adss": {
+      "anxiety": {
+        "score": 18,
+        "severity": "Severe",
+        "source": "reported"
+      },
+      "depression": {
+        "score": 12,
+        "severity": "Moderate",
+        "source": "reported"
+      },
+      "stress": {
+        "score": 19,
+        "severity": "Moderate",
+        "source": "reported"
+      }
+    },
+    "symptoms": [
+      "Examination-related tension",
+      "Frequent overthinking",
+      "Difficulty falling asleep",
+      "Irritability",
+      "Reduced appetite during stressful periods",
+      "Difficulty concentrating"
+    ],
+    "findings": [
+      "Elevated anxiety-related symptoms",
+      "Sleep difficulties are reported",
+      "Concentration difficulties are present"
+    ],
+    "doctor_advice": [
+      "Continue weekly counseling sessions",
+      "Maintain a regular sleep schedule",
+      "Practice relaxation techniques",
+      "Review academic workload"
+    ],
+    "follow_up": "Review after four weeks.",
+    "other_issues": [
+      "Occasional headaches",
+      "Academic workload concerns"
+    ]
+  },
+  "ai_analysis": {
+    "summary": "The report documents anxiety, depression, and stress scores, along with several symptoms and clinical findings. The doctor advises continuation of counseling sessions, maintaining a regular sleep schedule, practicing relaxation techniques, and reviewing academic workload.",
+    "observations": [
+      "The report reports ADSS scores with severity classifications: anxiety (Severe), depression (Moderate), and stress (Moderate).",
+      "The report documents symptoms including examination-related tension, frequent overthinking, difficulty falling asleep, irritability, reduced appetite, and difficulty concentrating.",
+      "The report notes clinical findings of elevated anxiety-related symptoms, sleep difficulties, and concentration difficulties.",
+      "The report mentions other issues such as occasional headaches and academic workload concerns."
+    ],
+    "relevant_topics": [
+      "Anxiety management",
+      "Depression",
+      "Stress reduction",
+      "Sleep hygiene",
+      "Counseling",
+      "Academic workload review"
+    ],
+    "follow_up_points": [
+      "Review of anxiety, depression, and stress scores after four weeks",
+      "Assessment of the effectiveness of counseling sessions",
+      "Evaluation of sleep schedule adherence and relaxation technique practice",
+      "Discussion of academic workload and potential adjustments"
+    ],
+    "safety_flags": []
+  },
+  "medical_retrieval": {
+    "source": "PubMed",
+    "results": [
+      {
+        "topic": "Anxiety",
+        "evidence": {
+          "title": "Digital Mental Health Interventions for Depression, Anxiety, and Enhancement of Psychological Well-Being Among College Students: Systematic Review.",
+          "study_type": "Systematic Review and Meta-Analysis",
+          "source": "PubMed",
+          "summary": "College students are increasingly reporting common mental health problems, such as depression and anxiety, and they frequently encounter barriers to seeking traditional mental health treatments. Digital mental health interventions, such as those delivered via the Web and apps, offer the potential to improve access to mental health treatment.",
+          "key_findings": [
+            "Results suggest that digital mental health interventions can be effective for improving depression, anxiety, and psychological well-being among college students, but more rigorous studies are needed to ascertain the effective elements of these interventions.",
+            "The majority of programs were either effective (42, 47%) or partially effective (30, 34%) in producing beneficial changes in the main psychological outcome variables."
+          ],
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31333198/"
+        }
+      },
+      {
+        "topic": "Depression",
+        "evidence": {
+          "title": "Correlates of depression, anxiety and stress among Malaysian university students.",
+          "study_type": "Cross-Sectional Study",
+          "source": "PubMed",
+          "summary": "University students face not only challenges related with independent living, but also academic challenges. This predisposes them to depression, anxiety and stress, which are fairly common.",
+          "key_findings": [
+            "Both depression and anxiety scores were significantly higher among older students (20 and above) and those born in rural areas.",
+            "Whereas, higher stress scores were significantly higher among older students (20 and above), females, Malays and those whose family had either low or high incomes compared to those with middle incomes.",
+            "The prevalence of anxiety is much higher than either depression or stress, with some differences in their correlates except for age."
+          ],
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23810140/"
+        }
+      },
+      {
+        "topic": "Stress",
+        "evidence": {
+          "title": "The Prevalence of Depression, Anxiety and Stress and Their Associated Factors in College Students.",
+          "study_type": "Cross-Sectional Study",
+          "source": "PubMed",
+          "summary": "To estimate the prevalence of symptoms of depression, anxiety, stress and associated factors in a population of college students. Cross-sectional study of psychological distress measured through the Depression, Anxiety and Stress Scale (DASS-21) in a sample of 1074 college students.",
+          "key_findings": [
+            "Being a woman, living with their family, having a stable partner, consuming alcohol frequently and having poor nutritional habits were significantly associated with symptoms of stress; lacking a stable partner was significantly associated with depressive symptoms; and frequent consumption of alcohol was significantly associated with symptoms of anxiety.",
+            "We found a moderate prevalence of depression (18.4%), anxiety (23.6%) and stress (34.5%) symptoms in our study population.",
+            "We found a moderate prevalence of depression, anxiety and stress symptoms in our population."
+          ],
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32987932/"
+        }
+      },
+      {
+        "topic": "Sleep difficulties",
+        "evidence": {
+          "title": "A systematic review and meta-analysis of poor sleep, insomnia symptoms and stress in undergraduate students.",
+          "study_type": "Systematic Review and Meta-Analysis",
+          "source": "PubMed",
+          "summary": "University students experience high prevalence of mental health problems and exacerbation of mental health difficulties, including sleep disturbances and stress during their studies. Stress and poor sleep quality and/or insomnia are interlinked outcomes for this population.",
+          "key_findings": [
+            "The weighted pooled effect size between sleep quality and stress was for 0.39 (25 studies, n = 10,065), whereas a slightly higher pooled association of 0.41 was demonstrated for insomnia and stress (12 studies, n = 5564.5).",
+            "Thirty-four studies, resulting in 37 effect sizes, included and all were suitable for meta-analysis.",
+            "High heterogeneity in meta-analyses was found, suggesting the findings should be considered cautiously."
+          ],
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34922108/"
+        }
+      },
+      {
+        "topic": "Concentration difficulties",
+        "evidence": {
+          "title": "A Cognitive Biotype of Depression and Symptoms, Behavior Measures, Neural Circuits, and Differential Treatment Outcomes: A Prespecified Secondary Analysis of a Randomized Clinical Trial.",
+          "study_type": "Randomized Clinical Trial",
+          "source": "PubMed",
+          "summary": "Cognitive deficits in depression have been associated with poor functional capacity, frontal neural circuit dysfunction, and worse response to conventional antidepressants. However, it is not known whether these impairments combine together to identify a specific cognitive subgroup (or \"biotype\") of individuals with major depressive disorder (MDD), and the extent to which these impairments mediate antidepressant outcomes.",
+          "key_findings": [
+            "Remission was comparatively lower in the cognitive biotype positive subgroup (73 of 188 [38.8%] vs 250 of 524 [47.7%]; P = .04) and cognitive impairments persisted regardless of symptom change (executive function: ηp2 = 0.241; P < .001; response inhibition: ηp2 = 0.750; P < .001).",
+            "Cognitive deficits in depression have been associated with poor functional capacity, frontal neural circuit dysfunction, and worse response to conventional antidepressants.",
+            "This biotype was characterized by a specific profile of pretreatment depressive symptoms, worse psychosocial functioning (d = -0.25; 95% CI, -0.39 to -0.11; P < .001), and reduced activation of the cognitive control circuit (right dorsolateral prefrontal cortex: d = -0.78; 95% CI, -1.28 to -0.27; P = .003)."
+          ],
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37318808/"
+        }
+      },
+      {
+        "topic": "Counseling",
+        "evidence": {
+          "title": "Use of Meditation and Cognitive Behavioral Therapies for the Treatment of Stress, Depression and Anxiety in Students. A Systematic Review and Meta-Analysis.",
+          "study_type": "Systematic Review and Meta-Analysis",
+          "source": "PubMed",
+          "summary": "The prevalence of mental health problems within students due to high academic demands and learning difficulties is a current challenge the field of education. The aim of this study is to review the scientific literature in order to analyze the effect produced by cognitive-behavioral programs and meditation strategies on stress, anxiety, and depression in students.",
+          "key_findings": [
+            "Three moderating variables were analyzed, with significant correlations being found for the type of treatment relating to stress (Q = 11.01, df = 2, p = 0.004, R2 = 0.294) and depression (Q = 6.14, df = 2, p = 0.048; R2 = 0.436).",
+            "The prevalence of mental health problems within students due to high academic demands and learning difficulties is a current challenge the field of education.",
+            "This obtained an average effect size of -0.41 for stress, -0.37 for anxiety, and -0.30 for depression."
+          ],
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31717682/"
+        }
+      },
+      {
+        "topic": "Academic stress",
+        "evidence": {
+          "title": "The Tridirectional Relationship among Physical Activity, Stress, and Academic Performance in University Students: A Systematic Review and Meta-Analysis.",
+          "study_type": "Systematic Review and Meta-Analysis",
+          "source": "PubMed",
+          "summary": "Higher education students often suffer from physiological and psychological health problems caused by stress, which may negatively impact their academic performance (AP). Physical activity (PA) can be a promising strategy to buffer these stress-induced complaints.",
+          "key_findings": [
+            "The meta-analysis found no significant associations and considerable heterogeneity of the results.",
+            "Whereas study results point to a positive relation between PA and AP, relationships between PA and stress seem to be negative, while the relation between stress and AP is undecided.",
+            "Higher education students often suffer from physiological and psychological health problems caused by stress, which may negatively impact their academic performance (AP)."
+          ],
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33467118/"
+        }
+      }
+    ]
+  },
+  "evidence_synthesis": {
+    "results": [
+      {
+        "topic": "Anxiety",
+        "report_context": "The report documents an anxiety score of 18.0 with Severe severity. Elevated anxiety-related symptoms",
+        "evidence_interpretation": "The retrieved systematic review and meta-analysis found: Results suggest that digital mental health interventions can be effective for improving depression, anxiety, and psychological well-being among college students, but more rigorous studies are needed to ascertain the effective elements of these interventions.",
+        "relationship": "related",
+        "study_type": "Systematic Review and Meta-Analysis",
+        "source": "PubMed",
+        "article_title": "Digital Mental Health Interventions for Depression, Anxiety, and Enhancement of Psychological Well-Being Among College Students: Systematic Review.",
+        "article_url": "https://pubmed.ncbi.nlm.nih.gov/31333198/"
+      },
+      {
+        "topic": "Depression",
+        "report_context": "The report documents a depression score of 12.0 with Moderate severity.",
+        "evidence_interpretation": "The retrieved cross-sectional study found: Both depression and anxiety scores were significantly higher among older students (20 and above) and those born in rural areas.",
+        "relationship": "related",
+        "study_type": "Cross-Sectional Study",
+        "source": "PubMed",
+        "article_title": "Correlates of depression, anxiety and stress among Malaysian university students.",
+        "article_url": "https://pubmed.ncbi.nlm.nih.gov/23810140/"
+      },
+      {
+        "topic": "Stress",
+        "report_context": "The report documents a stress score of 19.0 with Moderate severity. Examination-related tension Frequent overthinking Reduced appetite during stressful periods",
+        "evidence_interpretation": "The retrieved cross-sectional study found: Being a woman, living with their family, having a stable partner, consuming alcohol frequently and having poor nutritional habits were significantly associated with symptoms of stress; lacking a stable partner was significantly associated with depressive symptoms; and frequent consumption of alcohol was significantly associated with symptoms of anxiety.",
+        "relationship": "related",
+        "study_type": "Cross-Sectional Study",
+        "source": "PubMed",
+        "article_title": "The Prevalence of Depression, Anxiety and Stress and Their Associated Factors in College Students.",
+        "article_url": "https://pubmed.ncbi.nlm.nih.gov/32987932/"
+      },
+      {
+        "topic": "Sleep difficulties",
+        "report_context": "Difficulty falling asleep Sleep difficulties are reported",
+        "evidence_interpretation": "The retrieved systematic review and meta-analysis found: The weighted pooled effect size between sleep quality and stress was for 0.39 (25 studies, n = 10,065), whereas a slightly higher pooled association of 0.41 was demonstrated for insomnia and stress (12 studies, n = 5564.5).",
+        "relationship": "consistent",
+        "study_type": "Systematic Review and Meta-Analysis",
+        "source": "PubMed",
+        "article_title": "A systematic review and meta-analysis of poor sleep, insomnia symptoms and stress in undergraduate students.",
+        "article_url": "https://pubmed.ncbi.nlm.nih.gov/34922108/"
+      },
+      {
+        "topic": "Concentration difficulties",
+        "report_context": "Difficulty concentrating Concentration difficulties are present",
+        "evidence_interpretation": "The retrieved randomized clinical trial found: Remission was comparatively lower in the cognitive biotype positive subgroup (73 of 188 [38.8%] vs 250 of 524 [47.7%]; P = .04) and cognitive impairments persisted regardless of symptom change (executive function: ηp2 = 0.241; P < .001; response inhibition: ηp2 = 0.750; P < .001).",
+        "relationship": "consistent",
+        "study_type": "Randomized Clinical Trial",
+        "source": "PubMed",
+        "article_title": "A Cognitive Biotype of Depression and Symptoms, Behavior Measures, Neural Circuits, and Differential Treatment Outcomes: A Prespecified Secondary Analysis of a Randomized Clinical Trial.",
+        "article_url": "https://pubmed.ncbi.nlm.nih.gov/37318808/"
+      },
+      {
+        "topic": "Counseling",
+        "report_context": "Continue weekly counseling sessions",
+        "evidence_interpretation": "The retrieved systematic review and meta-analysis found: Three moderating variables were analyzed, with significant correlations being found for the type of treatment relating to stress (Q = 11.01, df = 2, p = 0.004, R2 = 0.294) and depression (Q = 6.14, df = 2, p = 0.048; R2 = 0.436).",
+        "relationship": "related",
+        "study_type": "Systematic Review and Meta-Analysis",
+        "source": "PubMed",
+        "article_title": "Use of Meditation and Cognitive Behavioral Therapies for the Treatment of Stress, Depression and Anxiety in Students. A Systematic Review and Meta-Analysis.",
+        "article_url": "https://pubmed.ncbi.nlm.nih.gov/31717682/"
+      },
+      {
+        "topic": "Academic stress",
+        "report_context": "Examination-related tension Review academic workload Academic workload concerns",
+        "evidence_interpretation": "The retrieved systematic review and meta-analysis found: The meta-analysis found no significant associations and considerable heterogeneity of the results.",
+        "relationship": "limited",
+        "study_type": "Systematic Review and Meta-Analysis",
+        "source": "PubMed",
+        "article_title": "The Tridirectional Relationship among Physical Activity, Stress, and Academic Performance in University Students: A Systematic Review and Meta-Analysis.",
+        "article_url": "https://pubmed.ncbi.nlm.nih.gov/33467118/"
+      }
+    ]
+  }
+}
+}
